@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Decision Desk</title>
+    <script type="module" crossorigin src="./assets/index-BaDzvx03.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BW7AREP1.css">
+  </head>
+  <body>
+    <main class="desk">
+      <header class="page-header">
+        <div class="product-name"><span class="product-mark" aria-hidden="true">▤</span> Decision Desk</div>
+        <h1>Review a launch decision</h1>
+        <p>See the work, open questions, and source comments behind a decision in Jira.</p>
+      </header>
+
+      <section class="search-panel" aria-labelledby="lookup-title">
+        <div>
+          <h2 id="lookup-title">Find the decision issue</h2>
+          <p id="key-help">Enter its Jira issue key, such as <span class="mono">OPS-104</span>.</p>
+        </div>
+        <form id="lookup" class="lookup" novalidate>
+          <label class="sr-only" for="issue-key">Jira issue key</label>
+          <input id="issue-key" name="issue-key" placeholder="OPS-104" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="60" aria-describedby="key-help" required />
+          <button type="submit" class="button primary">Load issue <span aria-hidden="true">↗</span></button>
+        </form>
+      </section>
+
+      <p id="lookup-status" class="sr-only" role="status"></p>
+      <section id="feedback" class="feedback" aria-labelledby="feedback-title">
+        <h2 id="feedback-title">A decision starts with its evidence</h2>
+        <p id="feedback-detail">Load a Jira issue to see its description, linked work, and recent comments here.</p>
+      </section>
+
+      <div class="results" id="results" hidden>
+        <article class="packet" aria-labelledby="issue-title">
+          <header class="issue-header">
+            <div class="issue-eyebrow">
+              <button type="button" class="issue-link mono" id="issue-reference"></button>
+              <span class="status-pill" id="issue-status"></span>
+            </div>
+            <h2 id="issue-title"></h2>
+            <dl class="metadata">
+              <div><dt>Assignee</dt><dd id="issue-assignee"></dd></div>
+              <div><dt>Last updated</dt><dd id="issue-updated"></dd></div>
+            </dl>
+          </header>
+          <section class="evidence-section" aria-labelledby="context-title">
+            <h3 id="context-title">Decision context</h3>
+            <p id="issue-description" class="evidence-body"></p>
+          </section>
+          <section class="evidence-section" aria-labelledby="links-title">
+            <h3 id="links-title">Linked work <span class="counter" id="link-count"></span></h3>
+            <div id="issue-links"></div>
+          </section>
+          <section class="evidence-section" aria-labelledby="comments-title">
+            <h3 id="comments-title">Recent comments <span class="counter" id="comment-count"></span></h3>
+            <div id="issue-comments"></div>
+          </section>
+        </article>
+
+        <aside class="review-panel" aria-labelledby="review-title">
+          <div class="review-icon" aria-hidden="true">✦</div>
+          <h2 id="review-title">Draft a review with Rovo</h2>
+          <p>Ask the Decision Desk Reviewer to identify blockers, missing evidence, and the questions the owner still needs to answer.</p>
+          <button type="button" class="button primary" id="open-rovo">Open Rovo review <span aria-hidden="true">↗</span></button>
+          <button type="button" class="button secondary" id="copy-prompt" aria-controls="prompt-panel" aria-expanded="false">Show review prompt</button>
+          <div class="prompt-panel" id="prompt-panel" hidden>
+            <label class="sr-only" for="review-prompt">Rovo review prompt</label>
+            <textarea id="review-prompt" rows="5" readonly></textarea>
+            <button type="button" id="copy-text" class="button secondary">Copy prompt</button>
+          </div>
+          <p id="rovo-status" class="review-status" role="status"></p>
+          <p class="decision-owner">The issue owner makes the decision. Decision Desk has read-only access to Jira.</p>
+        </aside>
+      </div>
+    </main>
+  </body>
+</html>
